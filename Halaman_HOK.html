@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top Up HOK - EL SERPEN</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+
+  <style>
+    :root{
+      --accent: #00eaff;
+      --dark-bg: #07070a;
+      --card-bg: #0f1115;
+      --muted: #9aa6b2;
+    }
+
+    /* Dark & Light mode base */
+    body {
+      background: linear-gradient(180deg, #050607 0%, #0f1113 100%);
+      color: #e9f7ff;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    body.light {
+      background: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+      color: #0b1220;
+    }
+
+    /* Container & header */
+    .page-header {
+      padding: 34px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      justify-content: space-between;
+      backdrop-filter: blur(6px);
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--accent);
+      text-shadow: 0 0 12px rgba(0,234,255,0.12);
+    }
+
+    .hero {
+      padding: 32px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0,234,255,0.06), rgba(255,255,255,0.01));
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.02);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 1.6rem;
+      margin: 0;
+      letter-spacing: 0.6px;
+    }
+    .hero p.lead {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .btn-start {
+      background: var(--accent);
+      color: #041014;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: .6rem 1.1rem;
+      box-shadow: 0 6px 18px rgba(0,234,255,0.18);
+    }
+
+    /* Form container */
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.05));
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    body.light .panel {
+      background: #fff;
+      border: 1px solid rgba(10,20,30,0.04);
+      box-shadow: 0 10px 30px rgba(10,20,30,0.06);
+    }
+
+    /* Nominal cards grid */
+    .card-nominal {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    .card-nominal .price {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-top: 6px;
+      color: var(--accent);
+      text-shadow: 0 0 10px rgba(0,234,255,0.06);
+    }
+    .card-nominal .label {
+      font-size: .95rem;
+      color: var(--muted);
+    }
+    .card-nominal:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(0,234,255,0.16);
+    }
+
+    .card-nominal.selected {
+      outline: 3px solid rgba(0,234,255,0.18);
+      box-shadow: 0 18px 50px rgba(0,234,255,0.18);
+      transform: translateY(-10px) scale(1.035);
+    }
+
+    /* Glow diamond */
+    .diamond {
+      width: 48px;
+      height: 48px;
+      display:inline-block;
+      filter: drop-shadow(0 6px 18px rgba(0,234,255,0.12));
+    }
+
+    /* Input, selects styling */
+    .form-control, .form-select {
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: transparent;
+      color: inherit;
+    }
+    body.light .form-control, body.light .form-select {
+      background: #fff;
+      color: inherit;
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: 24px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    /* Modal custom */
+    .modal-content {
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(6,10,14,0.95), rgba(12,16,22,0.95));
+      color: #fff;
+      border: none;
+    }
+    body.light .modal-content {
+      background: #fff;
+      color: #051023;
+    }
+
+    /* Tiny helper */
+    .muted { color: var(--muted); }
+
+    /* Responsive tweak */
+    @media (max-width: 768px) {
+      .hero { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <div class="container page-header mt-3">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <img src="img/EL SERPEN.jpeg" alt="logo" width="56" height="56" style="border-radius:10px; box-shadow: 0 6px 20px rgba(0,0,0,0.6);">
+      <div>
+        <div class="brand">EL <b>SERPEN</b></div>
+        <div class="muted" style="font-size:.85rem;">Top Up HOK</div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="darkToggle" class="btn btn-sm btn-outline-light">🌙</button>
+      <a href="index.html" class="btn btn-sm btn-start">Kembali</a>
+    </div>
+  </div>
+
+  <main class="container my-4">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="d-flex justify-content-between flex-column flex-md-row gap-3">
+        <div>
+          <h1>Top Up Mobile Legends — Cepat & Aman</h1>
+          <p class="lead muted">Masukkan User ID & Server, pilih nominal diamond, lalu pilih metode pembayaran. Proses cepat dalam hitungan detik.</p>
+          <small class="muted">Tip: Pastikan User ID & Server benar untuk menghindari kesalahan pengiriman.</small>
+        </div>
+        <div class="text-md-end align-self-center">
+          <img src="img/diamond.png" alt="diamond" width="92" class="diamond">
+        </div>
+      </div>
+    </section>
+
+    <div class="row g-4 mt-3">
+      <!-- LEFT: Inputs -->
+      <div class="col-lg-5">
+        <div class="panel">
+          <h5 class="mb-3 fw-bold">1. Informasi Akun</h5>
+
+          <label class="form-label">User ID</label>
+          <input id="userID" type="number" class="form-control mb-3" placeholder="Contoh: 12345678">
+
+          <label class="form-label">Server ID</label>
+          <input id="serverID" type="number" class="form-control mb-3" placeholder="Contoh: 1234">
+
+          <label class="form-label">Catatan (opsional)</label>
+          <input id="note" type="text" class="form-control mb-3" placeholder="Mis. nickname / catatan">
+
+          <hr>
+
+          <h5 class="mb-3 fw-bold">2. Pilih Metode Pembayaran</h5>
+          <select id="paymentMethod" class="form-select mb-3">
+            <option value="">-- Pilih Metode Pembayaran --</option>
+            <option value="DANA">DANA</option>
+            <option value="GOPAY">GoPay</option>
+            <option value="OVO">OVO</option>
+            <option value="ShopeePay">ShopeePay</option>
+            <option value="Transfer">Bank Transfer</option>
+          </select>
+
+          <div class="d-grid">
+            <button id="proceedBtn" class="btn btn-lg btn-start">Lanjutkan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Nominal list -->
+      <div class="col-lg-7">
+        <div class="panel">
+          <h5 class="mb-3 fw-bold">3. Pilih Nominal Diamond</h5>
+          <div id="nominalGrid" class="row g-3">
+            <!-- Nominal cards akan di-generate lewat JS dari JSON -->
+          </div>
+
+          <hr class="my-3">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="muted">Total</div>
+              <div id="summarySelected" style="font-weight:800; font-size:1.1rem;">Belum ada nominal dipilih</div>
+            </div>
+            <div>
+              <button id="buyNow" class="btn btn-lg btn-primary" disabled>Beli Sekarang</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      © 2025 <b>EL SERPEN</b> — All rights reserved.
+    </div>
+  </main>
+
+  <!-- Modal Konfirmasi -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-3">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title">Konfirmasi Pembayaran</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="muted">Periksa kembali detail pesanan sebelum mengonfirmasi.</p>
+
+          <ul class="list-unstyled">
+            <li><strong>Game:</strong> Mobile Legends</li>
+            <li id="cUser"><strong>User ID:</strong> -</li>
+            <li id="cServer"><strong>Server:</strong> -</li>
+            <li id="cNominal"><strong>Nominal:</strong> -</li>
+            <li id="cPayment"><strong>Metode:</strong> -</li>
+            <li id="cPrice" class="text-primary fw-bold" style="margin-top:8px;"></li>
+          </ul>
+
+          <div id="procStatus" class="mt-3 d-none">
+            <div class="spinner-border text-info" role="status" style="width:36px;height:36px;">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <span class="muted ms-2">Memproses pembayaran...</span>
+          </div>
+
+        </div>
+        <div class="modal-footer border-0 mt-0">
+          <button type="button" id="confirmPayBtn" class="btn btn-start">Konfirmasi & Bayar</button>
+          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sukses -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+      <div class="modal-content p-3 text-center">
+        <h5 class="text-success">Pembayaran Berhasil ✅</h5>
+        <p id="successMsg" class="muted">Top up berhasil diproses.</p>
+        <button class="btn btn-start mt-2" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prices JSON (embedded) -->
+  <script>
+    // Data JSON bisa dipindahkan ke file prices.json dan diambil via fetch jika mau.
+    const PRICE_DATA = [
+      { id: "nom1", diamonds: 86, price: 20000, badge: "Best Seller" },
+      { id: "nom2", diamonds: 172, price: 40000 },
+      { id: "nom3", diamonds: 257, price: 60000 },
+      { id: "nom4", diamonds: 344, price: 80000, badge: "Hemat" },
+      { id: "nom5", diamonds: 516, price: 120000 },
+      { id: "nom6", diamonds: 860, price: 200000, badge: "Paket Jumbo" }
+    ];
+
+    // Formatting harga
+    function formatRp(n){
+      return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+  </script>
+
+  <!-- Bootstrap JS (popper included in bundle) -->
+  <script src="js/bootstrap.min.js"></script>
+
+  <script>
+    // ---------- Dark mode auto-detect + toggle ----------
+    (function(){
+      const body = document.body;
+      // Load saved theme or detect
+      const saved = localStorage.getItem('el_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if(saved === 'light') body.classList.remove('dark');
+      if(saved === 'light') body.classList.add('light');
+      if(!saved && prefersDark) body.classList.remove('light');
+
+      // Toggle button
+      const btn = document.getElementById('darkToggle');
+      function updateToggleText(){
+        if(document.body.classList.contains('light')) btn.innerText = '☀️';
+        else btn.innerText = '🌙';
+      }
+      updateToggleText();
+      btn.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        localStorage.setItem('el_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+        updateToggleText();
+      });
+    })();
+
+    // ---------- Generate nominal cards from PRICE_DATA ----------
+    (function(){
+      const grid = document.getElementById('nominalGrid');
+      PRICE_DATA.forEach(item => {
+        const col = document.createElement('div');
+        col.className = 'col-6 col-md-4 col-lg-4';
+
+        const card = document.createElement('div');
+        card.className = 'card-nominal';
+        card.setAttribute('data-id', item.id);
+        card.setAttribute('data-diamonds', item.diamonds);
+        card.setAttribute('data-price', item.price);
+
+        // Badge
+        let badgeHtml = '';
+        if(item.badge) badgeHtml = `<div style="font-size:.75rem; color: #041014; background: var(--accent); display:inline-block; padding:4px 8px; border-radius:999px; font-weight:700; margin-bottom:8px; box-shadow:0 6px 18px rgba(0,234,255,0.12);">${item.badge}</div>`;
+
+        card.innerHTML = `
+          <div class="d-flex flex-column align-items-center">
+            ${badgeHtml}
+            <img src="img/diamond.png" alt="diamond" width="48">
+            <div class="label mt-2">${item.diamonds} Diamonds</div>
+            <div class="price">${formatRp(item.price)}</div>
+          </div>
+        `;
+
+        col.appendChild(card);
+        grid.appendChild(col);
+      });
+    })();
+
+    // ---------- Selection logic ----------
+    let selectedNominal = null;
+    const nominalGrid = document.getElementById('nominalGrid');
+    const summarySelected = document.getElementById('summarySelected');
+    const buyNowBtn = document.getElementById('buyNow');
+
+    nominalGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.card-nominal');
+      if(!card) return;
+      // remove previous
+      nominalGrid.querySelectorAll('.card-nominal').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedNominal = {
+        id: card.dataset.id,
+        diamonds: card.dataset.diamonds,
+        price: parseInt(card.dataset.price, 10)
+      };
+      summarySelected.innerHTML = `${selectedNominal.diamonds} Diamonds — <span style="color:var(--accent); font-weight:800">${formatRp(selectedNominal.price)}</span>`;
+      buyNowBtn.disabled = false;
+    });
+
+    // ---------- Proceed (open confirmation modal) ----------
+    const proceedBtn = document.getElementById('proceedBtn');
+    const buyNow = document.getElementById('buyNow');
+
+    function openConfirmModal(){
+      const user = document.getElementById('userID').value.trim();
+      const server = document.getElementById('serverID').value.trim();
+      const payment = document.getElementById('paymentMethod').value;
+      const note = document.getElementById('note').value.trim();
+
+      if(!user || !server){
+        alert('Masukkan User ID dan Server ID terlebih dahulu!');
+        return;
+      }
+      if(!selectedNominal){
+        alert('Pilih nominal diamond terlebih dahulu!');
+        return;
+      }
+      if(!payment){
+        alert('Pilih metode pembayaran terlebih dahulu!');
+        return;
+      }
+
+      // Fill modal details
+      document.getElementById('cUser').innerHTML = `<strong>User ID:</strong> ${user}`;
+      document.getElementById('cServer').innerHTML = `<strong>Server:</strong> ${server}`;
+      document.getElementById('cNominal').innerHTML = `<strong>Nominal:</strong> ${selectedNominal.diamonds} Diamonds ${note ? ' — ' + note : ''}`;
+      document.getElementById('cPayment').innerHTML = `<strong>Metode:</strong> ${payment}`;
+      document.getElementById('cPrice').innerText = formatRp(selectedNominal.price);
+
+      const confirmModal = new bootstrap.Modal(document.getElementById('confirmModal'));
+      confirmModal.show();
+
+      // Confirm pay button handler
+      const confirmBtn = document.getElementById('confirmPayBtn');
+      confirmBtn.onclick = function(){
+        // Show processing
+        document.getElementById('procStatus').classList.remove('d-none');
+        confirmBtn.disabled = true;
+
+        // Simulate processing delay (replace with real API call)
+        setTimeout(() => {
+          document.getElementById('procStatus').classList.add('d-none');
+          confirmBtn.disabled = false;
+          // close confirm modal then show success
+          const modEl = bootstrap.Modal.getInstance(document.getElementById('confirmModal'));
+          modEl.hide();
+
+          // Success modal
+          const success = new bootstrap.Modal(document.getElementById('successModal'));
+          document.getElementById('successMsg').innerText = `Top up ${selectedNominal.diamonds} Diamonds berhasil! (ID ${document.getElementById('userID').value})`;
+          success.show();
+
+          // Reset minimal form (optional)
+          // document.getElementById('userID').value = '';
+          // document.getElementById('serverID').value = '';
+          // document.getElementById('paymentMethod').value = '';
+          // nominalGrid.querySelectorAll('.card-nominal').forEach(c => c.classList.remove('selected'));
+          // selectedNominal = null;
+          // summarySelected.innerText = 'Belum ada nominal dipilih';
+          // buyNowBtn.disabled = true;
+
+        }, 2000);
+      };
+    }
+
+    proceedBtn.addEventListener('click', openConfirmModal);
+    buyNow.addEventListener('click', openConfirmModal);
+
+    // ---------- Accessibility: Enter key on inputs triggers proceed if possible ----------
+    ['userID','serverID'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', (e) => {
+        if(e.key === 'Enter') {
+          openConfirmModal();
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EL SERPEN Store</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+
+  <!-- Custom Style -->
+  <style>
+    /* Navbar */
+    .nav-gaming{
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+    }
+    .navbar-brand{
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    .nav-link{
+      font-size: 18px;
+      margin-left: 10px;
+      transition: .3s;
+    }
+    .nav-link:hover{
+      color: #0d6efd !important;
+    }
+
+    /* HERO SECTION */
+    .hero-topup{
+      background: url('img/bg-ml.jpg') center/cover no-repeat fixed;
+      padding: 180px 0 140px;
+      margin-top: 65px;
+      position: relative;
+    }
+    .hero-topup::after{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-topup .container{
+      position: relative;
+      z-index: 2;
+    }
+    .btn-start{
+      background: #0d6efd;
+      padding: 12px 26px;
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      transition: .3s;
+    }
+    .btn-start:hover{
+      background: #0045c5;
+    }
+
+    /* Card Game */
+    .game-card{
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .4s;
+      cursor: pointer;
+    }
+    .game-card:hover{
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .game-card img{
+      border-bottom: 4px solid #0d6efd;
+    }
+
+    /* Pembayaran */
+    .pay-box{
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    /* Footer */
+    footer{
+      margin-top: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark nav-gaming fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#"><b>EL</b> SERPEN</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a href="#top_up_diamond" class="nav-link">Games</a></li>
+        <li class="nav-item"><a href="#alasan" class="nav-link">Keunggulan</a></li>
+        <li class="nav-item"><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION BARU -->
+<section class="hero-topup text-light">
+  <div class="hero-overlay"></div>
+  <div class="hero-neonwave"></div>
+  <div class="hero-glitch"></div>
+  <div class="hero-particles"></div>
+
+  <div class="container text-center hero-content">
+    <h1 class="fw-bold mb-3 title-anim">TOP UP CEPAT • AMAN • MURAH ⚡</h1>
+    <p class="lead mb-4 fs-4 subtitle-anim">5 Detik Proses — Harga Termurah Se-Indonesia</p>
+
+    <a href="#top_up_diamond" class="btn-hero-glow">
+      Mulai Top Up 🚀
+    </a>
+  </div>
+</section>
+
+<!-- GAME LIST -->
+<section id="top_up_diamond" class="p-5">
+  <div class="container">
+    <h2 class="text-center mb-5 fw-bold">Pilih Game Favoritmu</h2>
+
+    <div class="row g-4">
+      
+      <!-- MLBB -->
+      <div class="col-md-4">
+        <div class="card game-card bg-dark text-light">
+          <img src="img/Mobile Legend.png" class="w-100">
+          <div class="card-body text-center">
+            <h3 class="mb-3">Mobile Legends</h3>
+            <a href="halaman_mobile_legend.html" class="btn btn-primary">Masuk</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PUBG -->
+      <div class="col-md-4">
+        <div class="card game-card bg-dark text-light">
+          <img src="img/PUBG.jpeg" class="w-100">
+          <div class="card-body text-center">
+            <h3 class="mb-3">PUBG Mobile</h3>
+            <a href="halaman_PUBG.html" class="btn btn-primary">Masuk</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOK -->
+      <div class="col-md-4">
+        <div class="card game-card bg-dark text-light">
+          <img src="img/HOK.jpeg" class="w-100">
+          <div class="card-body text-center">
+            <h3 class="mb-3">Honor of Kings</h3>
+            <a href="Halaman_HOK.html" class="btn btn-primary">Masuk</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Navigation Dots -->
+  <div class="hero-dots">
+    <span class="dot active" data-slide="0"></span>
+    <span class="dot" data-slide="1"></span>
+    <span class="dot" data-slide="2"></span>
+  </div>
+</section>
+
+
+<!-- SECTION KEUNGGULAN -->
+<section id="alasan" class="p-5 text-light" style="background:#0c0c0c;">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4" style="letter-spacing:1px;">Kenapa Top Up di <b>EL SERPEN</b>?</h2>
+
+    <div class="row text-center g-4">
+
+      <div class="col-md-4">
+        <div class="p-4 bg-dark rounded-4 shadow-lg">
+          <h3 class="mb-2">⚡ Super Cepat</h3>
+          <p class="m-0">Proses hanya 2–5 detik! Diamond langsung masuk.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 bg-dark rounded-4 shadow-lg">
+          <h3 class="mb-2">💲 Harga Termurah</h3>
+          <p class="m-0">Harga bersaing dengan promo setiap hari.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 bg-dark rounded-4 shadow-lg">
+          <h3 class="mb-2">🛡 Aman & Terpercaya</h3>
+          <p class="m-0">Transaksi dijamin aman 100% & legal.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- METODE PEMBAYARAN -->
+<section class="p-5 bg-light">
+  <div class="container text-center">
+
+    <h2 class="fw-bold mb-4">Metode Pembayaran</h2>
+    <p class="mb-4">Kami mendukung berbagai metode pembayaran populer:</p>
+
+    <div class="d-flex justify-content-center flex-wrap gap-4">
+
+      <img src="img/gopay.jpeg" width="110" class="p-2 bg-white shadow rounded">
+      <img src="img/dana.jpeg" width="110" class="p-2 bg-white shadow rounded">
+      <img src="img/shopee pay.jpeg" width="110" class="p-2 bg-white shadow rounded">
+      <img src="img/visa.jpeg" width="110" class="p-2 bg-white shadow rounded">
+      
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!-- CARA TOP UP -->
+<section class="p-5 text-light" style="background:#111;">
+  <div class="container">
+
+    <h2 class="text-center fw-bold mb-5">Cara Top Up</h2>
+
+    <div class="row text-center g-4">
+
+      <div class="col-md-3">
+        <div class="step-box p-4 bg-dark rounded-4 shadow-lg">
+          <h1 class="fw-bold text-primary">1</h1>
+          <p>Pilih game yang ingin kamu top-up</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="step-box p-4 bg-dark rounded-4 shadow-lg">
+          <h1 class="fw-bold text-primary">2</h1>
+          <p>Masukkan ID & pilih nominal</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="step-box p-4 bg-dark rounded-4 shadow-lg">
+          <h1 class="fw-bold text-primary">3</h1>
+          <p>Lakukan pembayaran melalui e-wallet</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="step-box p-4 bg-dark rounded-4 shadow-lg">
+          <h1 class="fw-bold text-primary">4</h1>
+          <p>Diamond langsung masuk otomatis ⚡</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<script>
+  const formEwallet = document.getElementById('formEwallet');
+  const pesan = document.getElementById('pesan');
+
+  formEwallet.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const wallet = wallet.value;
+    const number = number.value;
+    const amount = amount.value;
+
+    if(wallet && number && amount){
+      pesan.style.color = "green";
+      pesan.textContent = `Pembayaran Rp${amount} via ${wallet} berhasil!`;
+      formEwallet.reset();
+    }else{
+      pesan.style.color = "red";
+      pesan.textContent = "Isi semua data dengan benar!";
+    }
+  });
+</script>
+
+<!-- KONTAK -->
+<section id="kontak" class="p-5">
+  <div class="container text-center">
+    <img src="img/EL SERPEN.jpeg" width="120" class="mb-3 rounded-circle">
+
+    <h2 class="fw-bold mb-3">Kontak Kami</h2>
+
+    <p><b>Alamat:</b> Kampung 1 skip akper, Tarakan</p>
+    <p><b>Nomor:</b> 08xxxxxxxxxx</p>
+    <p><b>Email:</b> Tiopratama2006@gmail.com</p>
+  </div>
+</section>
+
+<footer class="bg-black text-light text-center p-3">
+  <p class="m-0">© 2025 EL SERPEN Store • All Rights Reserved</p>
+</footer>
+
+<script src="js/bootstrap.min.js"></script>
+
+</body>
+</html>
